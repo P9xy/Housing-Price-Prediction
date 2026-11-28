@@ -13,7 +13,7 @@
 > source bin/activate
 > ```
 
-Install requirements and run : 
+## Install requirements and run : 
 > ```
 > git clone https://github.com/P9xy/Housing-Price-Prediction.git
 > pip install -r requirements.txt

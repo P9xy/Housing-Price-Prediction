@@ -5,10 +5,10 @@
 > I learned several mathematical concepts such as : MSE cost function, Batch and Stochastic Gradient Descent, linear regression and how to train my model.
 
 ## Usage 
-> [!NOTE] To install a python virtual environment to avoid breaking your main Python installation :
-> python3 -m venv housing-price-prediction
-> cd venv housing-price-prediction
-> source bin/activate
+[!NOTE] To install a python virtual environment to avoid breaking your main Python installation :
+ python3 -m venv housing-price-prediction
+ cd venv housing-price-prediction
+ source bin/activate
 
 Install requirements : > pip install -r requirements.txt
 > python3 predictor.py -[FLAG] [VALUE]

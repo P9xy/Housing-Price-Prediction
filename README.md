@@ -7,9 +7,11 @@
 ## Usage 
 > [!NOTE]
 > To install a python virtual environment to avoid breaking your main Python installation :
-> ```python3 -m venv housing-price-prediction
+> ```
+> python3 -m venv housing-price-prediction
 > cd venv housing-price-prediction
-> source bin/activate```
+> source bin/activate
+> ```
 
 Install requirements : > pip install -r requirements.txt
 > python3 predictor.py -[FLAG] [VALUE]

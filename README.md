@@ -14,4 +14,4 @@
 > ```
 
 Install requirements : > pip install -r requirements.txt
-> python3 predictor.py -[FLAG] [VALUE]
+> `python3 predictor.py -[FLAG] [VALUE]`

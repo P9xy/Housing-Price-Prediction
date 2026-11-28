@@ -8,9 +8,10 @@ def shuffle():
     datasetfile = "Housing_bkp.csv"
     arg = sys.argv[1:]
     if len(arg) < 1:
-        raise IndexError
-    n = sys.argv[1]
-    n = int(n)
+        n = 10
+    else:
+        n = sys.argv[1]
+        n = int(n)
     if n < 1:
         print("The number of file must be a positive number, not null. Choosing 1 file by default")
         n = 1
@@ -45,7 +46,7 @@ def main():
     try:
         shuffle()   
     except IndexError:
-        print("Arguments missing. 0 given.")
+        print("Usage : 'python3 dataset_shuffling.py nbFiles'")
     except TypeError:
         print("Bad type error, the parameter is asking the number (int) of files to create.")
     except ValueError:

@@ -226,8 +226,9 @@ async def entrainement_async(n:int, m:int, trainingset, steps, alpha):
 
 console = Console()
 
-async def main():
+async def programme(params = (0.7, 10000, 12, 0.1, 3)):
     try:
+        ratio, steps, nbFeatures, alpha, profondeur = params
         path = f"Housing_shuffle{randint(1,10)}.csv"
         console.print(f"Choix du data set {path}")
         #path = "Housing_shuffle7.csv"
@@ -236,18 +237,18 @@ async def main():
             
             dataset = np.array( list(reader) )
             
-            p=0.7 # ratio de données pour l'entrainement
-            n=12 # nombre de features
+            p = ratio # ratio de données pour l'entrainement
+            n = nbFeatures # nombre de features
             dataset_size = len(dataset)
-            m1=int(dataset_size*p) # nombre d'échantillons pour l'entrainement
-            m2=(dataset_size - m1)//2 #nbr d'échantillons de validation
-            m3=dataset_size - m1 -m2 #taille de l'ensemble de test
-            m=m1+m2+m3
+            m1 = int(dataset_size * p) # nombre d'échantillons pour l'entrainement
+            m2 = (dataset_size - m1) // 2 #nbr d'échantillons de validation
+            m3 = dataset_size - m1 - m2 #taille de l'ensemble de test
+            m = m1 + m2 + m3
             
             # phase d'entrainement
             print(f"\n{'-'*40} Phase Entrainement {'-'*40}\n")
-            nbStepsMax = 10000
-            alpha = 0.1
+            nbStepsMax = steps
+            alpha = alpha
             
             training_set = dataset[:m1, ::]
             training_set = training_set.astype('float')
@@ -257,7 +258,7 @@ async def main():
 
             #phase de validation (ajustement du taux d'apprentissage)
             print(f"\n{'-'*40} Phase Validation {'-'*40}\n")
-            profondeur = 3
+            profondeur = profondeur
 
             validation_set = dataset[m1:m1+m2, ::]
             validation_set = validation_set.astype('float')
@@ -283,6 +284,13 @@ async def main():
         print(f"Le fichier '{path}' n'existe pas ou est situé ailleurs.")
     
 
+def call(p) :
+    params = []
+    for elt in p.values() : params.append(elt) 
+    asyncio.run(programme(params))
+
+def main():
+    asyncio.run(programme())
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

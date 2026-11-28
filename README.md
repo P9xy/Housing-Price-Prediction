@@ -17,5 +17,6 @@
 > ```
 > git clone https://github.com/P9xy/Housing-Price-Prediction.git
 > pip install -r requirements.txt
+> python3 dataset_shuffling.py [ nbFiles (optional) ]
 > python3 predictor.py -[FLAG] [VALUE]
 > ```

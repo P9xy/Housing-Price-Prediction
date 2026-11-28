@@ -9,7 +9,7 @@
 > To install a python virtual environment to avoid breaking your main Python installation :
 > ```
 > python3 -m venv housing-price-prediction
-> cd venv housing-price-prediction
+> cd housing-price-prediction
 > source bin/activate
 > ```
 

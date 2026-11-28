@@ -13,6 +13,9 @@
 > source bin/activate
 > ```
 
-Install requirements : 
-> ```pip install -r requirements.txt
-> `python3 predictor.py -[FLAG] [VALUE]```
+Install requirements and run : 
+> ```
+> git clone https://github.com/P9xy/Housing-Price-Prediction.git
+> pip install -r requirements.txt
+> python3 predictor.py -[FLAG] [VALUE]
+> ```
